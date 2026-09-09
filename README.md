@@ -41,7 +41,7 @@ Free download with optional Plus at **US $2.99/month** or **$14.99/year**. Annua
 - Website: https://afterglow-tan-rho.vercel.app
 - Deployment instructions and existing App Store links: `docs/WEBSITE-DEPLOYMENT.md`
 - Support, privacy, and terms are published on the website.
-- Four original iPhone screenshots are uploaded; the signed archive and IPA are in `build`.
+- Four editorial campaign screenshots are uploaded; production assets and their renderer are documented in `docs/app-store/campaign-v2/README.md`. The signed archive and IPA are in `build`.
 
 The latest simulator suite reports **8 passed, 0 failed, 1 skipped**. The signed app installed and launched on the connected iPhone, but its automated UI runner did not initialize. Full sandbox subscription lifecycle validation remains incomplete. See `docs/VALIDATION.md` for the exact coverage and limitations and `docs/app-store/RELEASE.md` for release records.
 

@@ -15,7 +15,7 @@ Support: /support/
 Privacy: /privacy/
 Terms: /terms/
 
-Four unmodified simulator screenshots uploaded in the 6.9-inch slot: Today, Finished Cover, Studio, Editor. Each is 1320 x 2868, RGB PNG. Test-purchase dialogs excluded from public screenshots.
+Four editorial campaign screenshots uploaded in the 6.9-inch slot, in this order: Cover Worthy, Entirely You, Signature Styles, Daily Inspiration. Each is 1320 x 2868, RGB PNG. The 6.5-inch slot inherits this set. Original simulator captures remain preserved; test-purchase dialogs are excluded from public screenshots. Production assets and reproduction instructions: docs/app-store/campaign-v2/.
 
 Monthly product: com.afterglow.app.plus.monthly
 Yearly product: com.afterglow.app.plus.yearly
@@ -32,10 +32,19 @@ Both subscription products are level 1 in the same group, so monthly/yearly are 
 
 Website version 2 deployed successfully on September 9, 2026. Homepage, privacy, support, and terms return HTTP 200 without authentication. Website source commit: 852b0c6c2d158aea0c754c7fab01ab8c947ef237.
 
-Submission: 69617063-5f60-4216-a7c1-f69bdd010862
+Original submission: 69617063-5f60-4216-a7c1-f69bdd010862
 Submitted: September 9, 2026, 11:59 AM EDT
-Apple confirmation: 4 Items Submitted. Status: Waiting for Review.
+Original Apple confirmation: 4 Items Submitted. That submission was subsequently removed to replace the public screenshots.
 Review: https://appstoreconnect.apple.com/apps/6810297231/distribution/reviewsubmissions/details/69617063-5f60-4216-a7c1-f69bdd010862
 Approval and public App Store availability remain pending.
 
-Synchronization update, September 9, 2026: App Store support, marketing, description privacy link, and App Privacy URL were saved with the Vercel address. The original Sites host was updated to version 3 to preserve current content for the links embedded in build 1.0 (1). All 11 public website files match across both hosts and local source after excluding hosting-injected scripts from HTML comparison. Review was not canceled or restarted.
+Synchronization update, September 9, 2026: App Store support, marketing, description privacy link, and App Privacy URL were saved with the Vercel address. The original Sites host was updated to version 3 to preserve current content for the links embedded in build 1.0 (1). All 11 public website files match across both hosts and local source after excluding hosting-injected scripts from HTML comparison. That website synchronization did not restart review; the later screenshot campaign replacement required removal and resubmission.
+
+## Current submission — campaign replacement
+
+Submission: beec5e9c-f823-4d9e-883c-584eff3eb4ef
+Submitted: September 9, 2026, 4:38 PM EDT
+Apple confirmation: 4 Items Submitted. Status: Waiting for Review.
+Review: https://appstoreconnect.apple.com/apps/6810297231/distribution/reviewsubmissions/details/beec5e9c-f823-4d9e-883c-584eff3eb4ef
+
+The new campaign set replaces all four public screenshots. The app remains version 1.0 (1), submitted together with Afterglow Plus Monthly, Afterglow Plus Yearly, and the Afterglow Plus subscription group. Prices, StoreKit review screenshots, release mode, and native code are unchanged. Draft submissions remaining: 0. Apple approval and public availability remain pending.

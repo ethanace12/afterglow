@@ -1,5 +1,9 @@
 # Validation — September 9, 2026
 
+## App Store campaign update
+
+Four campaign screenshots were composed from the original app captures and uploaded at 1320 × 2868 pixels. All exports were verified as RGB PNGs without alpha channels, inspected together and at full size, and checked for headline and supporting-text overflow. App Store Connect accepted all four files. The 6.9-inch slot uses the intended sequence (finished cover, editor, styles, Today), and the 6.5-inch slot inherits the same sequence. Native application code and StoreKit review evidence are unchanged; native tests were not rerun for this image-only update. Campaign sources, font licenses, checksums, and reproduction instructions are in `docs/app-store/campaign-v2/`.
+
 ## Release rerun — September 9, 2026
 
 The suite was rerun on iPhone 17 Pro Max / iOS 26.5 after adding support links and making $2.99 monthly the default plan. Result: **8 passed, 0 failed, 1 skipped**. The same simulator StoreKit lifecycle limitation remains.
