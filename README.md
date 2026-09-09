@@ -38,7 +38,8 @@ Free download with optional Plus at **US $2.99/month** or **$14.99/year**. Annua
 
 - Bundle ID: `com.akaethan.afterglow`
 - App Store Connect: https://appstoreconnect.apple.com/apps/6810297231/distribution
-- Website: https://afterglow-covers.akaethan.chatgpt.site
+- Website: https://afterglow-tan-rho.vercel.app
+- Deployment instructions and existing App Store links: `docs/WEBSITE-DEPLOYMENT.md`
 - Support, privacy, and terms are published on the website.
 - Four original iPhone screenshots are uploaded; the signed archive and IPA are in `build`.
 

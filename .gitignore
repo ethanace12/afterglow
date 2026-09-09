@@ -14,3 +14,6 @@ xcuserdata/
 *.ipa
 *.xcarchive/
 *.xcresult/
+
+# Local Vercel project links
+.vercel/
