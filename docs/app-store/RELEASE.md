@@ -10,7 +10,7 @@ Signed archive: build/Afterglow-Release.xcarchive
 Distribution IPA: build/AppStore/Afterglow.ipa
 Upload: succeeded, 2026-09-09 11:34:57 EDT
 
-Website: https://afterglow-covers.akaethan.chatgpt.site
+Website: https://afterglow-tan-rho.vercel.app
 Support: /support/
 Privacy: /privacy/
 Terms: /terms/
@@ -37,3 +37,5 @@ Submitted: September 9, 2026, 11:59 AM EDT
 Apple confirmation: 4 Items Submitted. Status: Waiting for Review.
 Review: https://appstoreconnect.apple.com/apps/6810297231/distribution/reviewsubmissions/details/69617063-5f60-4216-a7c1-f69bdd010862
 Approval and public App Store availability remain pending.
+
+Synchronization update, September 9, 2026: App Store support, marketing, description privacy link, and App Privacy URL were saved with the Vercel address. The original Sites host was updated to version 3 to preserve current content for the links embedded in build 1.0 (1). All 11 public website files match across both hosts and local source after excluding hosting-injected scripts from HTML comparison. Review was not canceled or restarted.
