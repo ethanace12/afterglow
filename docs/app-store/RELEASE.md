@@ -1,0 +1,39 @@
+# Afterglow release
+
+App Store Connect: https://appstoreconnect.apple.com/apps/6810297231/distribution
+Apple ID: 6810297231
+Bundle ID: com.akaethan.afterglow
+Version: 1.0 (1)
+Team: 36Z7299V35
+
+Signed archive: build/Afterglow-Release.xcarchive
+Distribution IPA: build/AppStore/Afterglow.ipa
+Upload: succeeded, 2026-09-09 11:34:57 EDT
+
+Website: https://afterglow-covers.akaethan.chatgpt.site
+Support: /support/
+Privacy: /privacy/
+Terms: /terms/
+
+Four unmodified simulator screenshots uploaded in the 6.9-inch slot: Today, Finished Cover, Studio, Editor. Each is 1320 x 2868, RGB PNG. Test-purchase dialogs excluded from public screenshots.
+
+Monthly product: com.afterglow.app.plus.monthly
+Yearly product: com.afterglow.app.plus.yearly
+US configured pricing: $2.99/month and $14.99/year.
+
+App contains local-only photo storage, no account system or public UGC feed, no analytics/ad SDKs. Apple handles subscriptions. Support correspondence is described in the published privacy policy.
+
+App Store subscription group ID: 22371737
+Monthly Apple ID: 6810299572
+Yearly Apple ID: 6810300428
+Both production products configured with the intended USD prices, localized display names, review screenshot, and global subscription availability.
+
+Both subscription products are level 1 in the same group, so monthly/yearly are equivalent service options. App version 1.0, both products, and the group localization were submitted together in one review submission.
+
+Website version 2 deployed successfully on September 9, 2026. Homepage, privacy, support, and terms return HTTP 200 without authentication. Website source commit: 852b0c6c2d158aea0c754c7fab01ab8c947ef237.
+
+Submission: 69617063-5f60-4216-a7c1-f69bdd010862
+Submitted: September 9, 2026, 11:59 AM EDT
+Apple confirmation: 4 Items Submitted. Status: Waiting for Review.
+Review: https://appstoreconnect.apple.com/apps/6810297231/distribution/reviewsubmissions/details/69617063-5f60-4216-a7c1-f69bdd010862
+Approval and public App Store availability remain pending.

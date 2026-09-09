@@ -1,0 +1,16 @@
+/.env
+/DerivedData/
+/build/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+
+# Local credentials, signing material, and generated distribution files
+.env.*
+!.env.example
+*.p8
+*.p12
+*.mobileprovision
+*.ipa
+*.xcarchive/
+*.xcresult/

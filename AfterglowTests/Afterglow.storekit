@@ -1,0 +1,76 @@
+{
+  "identifier": "AFTERGLOW-LOCAL-STORE",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_applicationInternalID": "",
+    "_developerTeamID": "",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "200001",
+      "localizations": [
+        {
+          "description": "Every style. A little more extraordinary.",
+          "displayName": "Afterglow Plus",
+          "locale": "en_US"
+        }
+      ],
+      "name": "Afterglow Plus",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "14.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "100001",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "All three signature cover styles and 2160 px exports.",
+              "displayName": "Afterglow Plus Yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.afterglow.app.plus.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Afterglow Plus Yearly",
+          "subscriptionGroupID": "200001",
+          "type": "RecurringSubscription",
+          "winBackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "2.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "100002",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "All three signature cover styles and 2160 px exports.",
+              "displayName": "Afterglow Plus Monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.afterglow.app.plus.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Afterglow Plus Monthly",
+          "subscriptionGroupID": "200001",
+          "type": "RecurringSubscription",
+          "winBackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

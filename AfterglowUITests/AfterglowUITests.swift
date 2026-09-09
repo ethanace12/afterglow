@@ -1,0 +1,95 @@
+import XCTest
+
+@MainActor
+final class AfterglowUITests: XCTestCase {
+    override func setUpWithError() throws { continueAfterFailure = false }
+
+    func testCreateSharePersistAndDeleteCover() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitesting"]
+        app.launch()
+        XCTAssertTrue(app.buttons["createCover"].waitForExistence(timeout: 10))
+        screenshot("01-Today")
+        app.buttons["createCover"].tap()
+        XCTAssertTrue(app.buttons["useSample"].waitForExistence(timeout: 5))
+        screenshot("02-Editor")
+        app.buttons["useSample"].tap()
+        app.buttons["saveCover"].tap()
+        XCTAssertTrue(app.buttons["shareCover"].waitForExistence(timeout: 8))
+        screenshot("03-Finished-Cover")
+        app.buttons["shareCover"].tap()
+        XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 5) || app.buttons["Copy"].waitForExistence(timeout: 3))
+        screenshot("04-Share")
+        app.terminate()
+        app.launch()
+        app.buttons["Collection"].tap()
+        XCTAssertTrue(app.buttons.matching(identifier: "savedCover").firstMatch.waitForExistence(timeout: 5))
+        screenshot("05-Collection")
+        app.buttons.matching(identifier: "savedCover").firstMatch.tap()
+        app.buttons["Delete cover"].tap()
+        app.buttons.matching(identifier: "Delete cover").allElementsBoundByIndex.last!.tap()
+        XCTAssertTrue(app.staticTexts["Your first issue is waiting."].waitForExistence(timeout: 5))
+    }
+
+    func testPlusAndPremiumPreview() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitesting"]
+        app.launch()
+        app.buttons["upgrade"].tap()
+        XCTAssertTrue(app.buttons["purchasePlus"].waitForExistence(timeout: 8))
+        screenshot("06-Afterglow-Plus")
+        app.swipeUp()
+        XCTAssertTrue(app.buttons["Restore purchases"].exists)
+        app.buttons["Close Plus"].tap()
+        app.buttons["Studio"].tap()
+        screenshot("07-Studio")
+        app.buttons.containing(.staticText, identifier: "The Postcard").firstMatch.tap()
+        XCTAssertTrue(app.buttons["saveCover"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["saveCover"].label.contains("Unlock"))
+    }
+
+    func testZMonthlyPurchaseAndRestore() throws {
+        let app = XCUIApplication()
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        app.launchArguments = ["--uitesting"]
+        app.launch()
+        app.buttons["upgrade"].tap()
+        XCTAssertTrue(app.buttons["purchasePlus"].waitForExistence(timeout: 8))
+        app.swipeUp()
+        app.buttons["monthlyPlan"].tap()
+        XCTAssertTrue(app.buttons["purchasePlus"].isEnabled)
+        app.buttons["purchasePlus"].tap()
+        let disclosure = "For testing purposes only. You will not be charged for confirming this purchase."
+        XCTAssertTrue(app.staticTexts[disclosure].waitForExistence(timeout: 5) || springboard.staticTexts[disclosure].waitForExistence(timeout: 5), "Only confirm an explicitly identified Xcode test purchase")
+        screenshot("08-Test-Purchase")
+        if app.buttons["Subscribe"].exists { app.buttons["Subscribe"].tap() }
+        else { springboard.buttons["Subscribe"].tap() }
+        if app.buttons["Done"].waitForExistence(timeout: 3) { app.buttons["Done"].tap() }
+        else if springboard.buttons["Done"].exists { springboard.buttons["Done"].tap() }
+        XCTAssertTrue(app.staticTexts["plusActive"].waitForExistence(timeout: 10))
+        app.swipeUp()
+        app.buttons["Restore purchases"].tap()
+        let auth = springboard.alerts["Sign in with Apple Account"]
+        if auth.waitForExistence(timeout: 5) {
+            XCTAssertTrue(auth.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "[Environment: Xcode]")).firstMatch.exists)
+            auth.buttons["OK"].tap()
+        }
+        XCTAssertTrue(app.alerts["Afterglow Plus"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["Your Plus membership has been restored."].exists)
+        app.alerts.buttons["OK"].tap()
+        screenshot("09-Plus-Active")
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.buttons["upgrade"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["upgrade"].label.contains("PLUS MEMBER"))
+    }
+
+    private func screenshot(_ name: String) {
+        // Let the visual transition settle before capturing a review artifact.
+        Thread.sleep(forTimeInterval: 0.6)
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+}

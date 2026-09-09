@@ -1,0 +1,55 @@
+# Validation — September 9, 2026
+
+## Release rerun — September 9, 2026
+
+The suite was rerun on iPhone 17 Pro Max / iOS 26.5 after adding support links and making $2.99 monthly the default plan. Result: **8 passed, 0 failed, 1 skipped**. The same simulator StoreKit lifecycle limitation remains.
+
+A signed Release archive and App Store distribution IPA were successfully produced for **com.akaethan.afterglow**, team **36Z7299V35**. The original generic bundle identifier was unavailable, so it was replaced before export. Product IDs remain unchanged. The signed app also installed and launched on the connected iPhone; automated device interaction and sandbox lifecycle testing remain incomplete, as detailed below.
+
+Public website, support, privacy, and terms endpoints all returned HTTP 200 via curl without authentication. The site contains no app accounts, analytics integrations, or payment flow.
+
+Screenshots: `docs/app-store/screenshots` contains original 1320×2868 RGB captures, reviewed visually. Purchase confirmation captures are test evidence only and must not be used as public App Store screenshots.
+
+## Previous result
+
+**8 passed · 0 failed · 1 skipped** across 9 tests.
+
+The final suite ran through Xcode 26.6 on an iPhone 17e simulator, iOS 26.5 (23F77). The initial visual review and create/share/collection tests also ran on an iPhone 17 Pro simulator. Screenshots in `docs/screenshots` show the final iPhone 17e test run and the owner's requested $2.99 monthly price.
+
+The final application also built successfully in **Release for generic physical iOS devices (arm64)**. This was an unsigned build; it is not an App Store archive, TestFlight upload, or physical-device runtime test.
+
+## Passed
+
+- Every cover style renders an image at 1080 and 2160 pixels wide.
+- Blank headlines do not create saved files.
+- An unreadable collection index is preserved rather than overwritten.
+- Imported images are downsampled to a bounded size; malformed images are rejected.
+- A saved cover and its photo survive reopening the collection; deletion removes both.
+- The UI creates a cover, opens the native image share sheet, survives app relaunch, and deletes the cover.
+- Plus navigation, pricing screen, Studio, and locked premium previews work.
+- A **$2.99/month Xcode test purchase** unlocks Plus; Restore purchases completes after Apple's simulated authentication; the verified membership survives app relaunch.
+
+The purchase UI test explicitly checks for Apple's test-only disclosure before confirming. No real money was charged. Production membership relies on verified StoreKit transactions; no mock entitlement or UI-test bypass is included in the app.
+
+## One skipped test, and remaining release checks
+
+The programmatic subscription lifecycle test receives `notEntitled` from `SKTestSession.buyProduct` on this simulator. It is skipped only for that specific error, with a message in the test result. Other unexpected errors still fail the test.
+
+The test is retained for a supported environment. **Automated expiration, refunds, pending approvals, and cancellation behavior have not been fully validated in this session.** The application checks verified transaction expiration, revocation, and upgrade status; real sandbox lifecycle testing remains a release requirement.
+
+This environment also returned `SKInternalErrorDomain Code=3` when attempting StoreKit testing directly through the command line. Running the app through the Xcode IDE loaded the local catalog and enabled the successful UI purchase/restore test. Similar simulator behavior is reported on Apple's developer forums: https://developer.apple.com/forums/thread/808030
+
+## Reproducing the test run
+
+1. Use the shared Afterglow scheme and its bundled StoreKit configuration.
+2. Select a simulator with no active Afterglow test subscription, or clear the test transaction history in Xcode's StoreKit transaction manager.
+3. Run the app once through Xcode so the local catalog is loaded, stop, then use Product → Test.
+4. The UI test confirms only local Xcode purchases and simulated authentication. Never substitute a live account or production purchase for this test.
+
+The free-tier and first-purchase tests intentionally start with no existing test subscription. The UI test collection is separated from the regular collection by the `--uitesting` launch argument.
+
+Result bundle: `build/VerifiedTests.xcresult`.
+
+## Physical iPhone check
+
+On the connected iPhone 17 Pro Max, the signed development app installed and launched successfully (bundle `com.akaethan.afterglow`). The attempted automated create/share UI test did not start: the device test runner timed out enabling automation mode. This is a test infrastructure failure, not a passed device interaction test. The simulator create/share flow passed. The App Store upload succeeded on September 9, 2026 at 11:34:57 EDT; Apple began processing version 1.0, build 1.
