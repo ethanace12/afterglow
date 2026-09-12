@@ -1,5 +1,20 @@
 # Afterglow release
 
+## Bug-fix update — September 12, 2026
+
+Version **1.0.1 (2)** was signed, archived, and successfully uploaded to App Store Connect at **5:03:36 PM EDT** on September 12, 2026. Xcode reported `Upload succeeded` and `Uploaded package is processing`.
+
+- Includes the September 12 collection protection and delete-confirmation fixes; audit evidence: `docs/BUG-AUDIT-2026-09-12.md`.
+- Signed archive: `build/Afterglow-1.0.1-2.xcarchive`.
+- Archive/upload logs: `build/update-1.0.1-archive.log` and `build/update-1.0.1-upload.log`.
+- Bundle identity and version verified from the archived app; code-signature verification passed; the local StoreKit test catalog is absent from the distribution app.
+- Release notes prepared in `docs/app-store/WHATS-NEW-1.0.1.txt`.
+- Xcode project and project generator both use version 1.0.1 and build 2.
+
+**Upload only: this update has not been attached to an App Store version or submitted for review in this session.** Browser control was unavailable, and no authenticated App Store Connect API/CLI for review submission was available. Processing completion and the current status of the original submission were not verified. The September 9 submission record below is historical.
+
+## Original release — September 9, 2026
+
 App Store Connect: https://appstoreconnect.apple.com/apps/6810297231/distribution
 Apple ID: 6810297231
 Bundle ID: com.akaethan.afterglow

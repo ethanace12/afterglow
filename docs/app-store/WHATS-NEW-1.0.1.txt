@@ -1,0 +1,1 @@
+This update improves the reliability of your collection. We fixed issues affecting cover deletion, strengthened protection for saved photos, and improved the delete confirmation.

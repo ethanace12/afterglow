@@ -43,7 +43,7 @@ Free download with optional Plus at **US $2.99/month** or **$14.99/year**. Annua
 - Support, privacy, and terms are published on the website.
 - Four editorial campaign screenshots are uploaded; production assets and their renderer are documented in `docs/app-store/campaign-v2/README.md`. The signed archive and IPA are in `build`.
 
-The September 12 audit fixes collection deletion edge cases and expands regression coverage. These source changes have not been uploaded in a new App Store binary. See [the bug audit](docs/BUG-AUDIT-2026-09-12.md) for current results and limitations, `docs/VALIDATION.md` for historical validation, and `docs/app-store/RELEASE.md` for release records. Full sandbox subscription lifecycle validation remains incomplete.
+The September 12 audit fixes collection deletion edge cases and expands regression coverage. **Version 1.0.1 (2) was successfully uploaded on September 12 at 5:03 PM EDT**, and Apple began processing it. The update has not yet been attached to a release or submitted for review. See [the bug audit](docs/BUG-AUDIT-2026-09-12.md) for current results and limitations, `docs/VALIDATION.md` for historical validation, and `docs/app-store/RELEASE.md` for release records. Full sandbox subscription lifecycle validation remains incomplete.
 
 ## Data and implementation
 

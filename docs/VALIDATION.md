@@ -2,7 +2,7 @@
 
 ## Bug audit — September 12, 2026
 
-The latest source audit, reproduced bugs, fixes, rerun results, and current StoreKit limitations are recorded in [BUG-AUDIT-2026-09-12.md](BUG-AUDIT-2026-09-12.md). Those source changes have not been uploaded as a new App Store binary. The September 9 results below are historical and do not substitute for the latest checks.
+The latest source audit, reproduced bugs, fixes, rerun results, and current StoreKit limitations are recorded in [BUG-AUDIT-2026-09-12.md](BUG-AUDIT-2026-09-12.md). After the audit, version 1.0.1 (2) passed signed archive validation and uploaded successfully to App Store Connect on September 12 at 5:03 PM EDT. Apple began processing it; review submission has not been completed. The September 9 results below are historical and do not substitute for the latest checks.
 
 ## App Store campaign update
 
