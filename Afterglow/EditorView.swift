@@ -221,11 +221,13 @@ struct CoverDetailView: View {
         }
         .task { withAnimation(reduceMotion ? .linear(duration: 0.1) : .spring(response: 0.65, dampingFraction: 0.82)) { appeared = true } }
         .sheet(item: $shareImage) { item in ActivitySheet(image: item.image) }
-        .confirmationDialog("Delete this cover from your collection?", isPresented: $confirmingDelete, titleVisibility: .visible) {
+        .alert("Delete this cover from your collection?", isPresented: $confirmingDelete) {
+            Button("Cancel", role: .cancel) { }
             Button("Delete cover", role: .destructive) {
                 do { try collection.delete(cover); dismiss() }
                 catch { self.error = "Your cover couldn’t be deleted. Please try again." }
             }
+            .accessibilityIdentifier("confirmDeleteCover")
         } message: { Text("Your original photo will stay in your photo library.") }
         .alert("Something went wrong", isPresented: Binding(get: { error != nil }, set: { if !$0 { error = nil } })) {
             Button("OK", role: .cancel) { error = nil }

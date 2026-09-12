@@ -7,6 +7,7 @@ final class AfterglowUITests: XCTestCase {
     func testATabNavigationStartsAtTop() throws {
         let app = XCUIApplication()
         app.launchArguments = ["--uitesting"]
+        app.launchEnvironment["AFTERGLOW_UI_TEST_COLLECTION"] = UUID().uuidString
         app.launch()
         app.buttons["Studio"].tap()
         app.swipeUp()
@@ -19,6 +20,7 @@ final class AfterglowUITests: XCTestCase {
     func testBEditorDraftSurvivesPlusAndRejectsBlankTitle() throws {
         let app = XCUIApplication()
         app.launchArguments = ["--uitesting"]
+        app.launchEnvironment["AFTERGLOW_UI_TEST_COLLECTION"] = UUID().uuidString
         app.launch()
         app.buttons["createCover"].tap()
         XCTAssertTrue(app.buttons["useSample"].waitForExistence(timeout: 5))
@@ -49,6 +51,7 @@ final class AfterglowUITests: XCTestCase {
     func testCreateSharePersistAndDeleteCover() throws {
         let app = XCUIApplication()
         app.launchArguments = ["--uitesting"]
+        app.launchEnvironment["AFTERGLOW_UI_TEST_COLLECTION"] = UUID().uuidString
         app.launch()
         XCTAssertTrue(app.buttons["createCover"].waitForExistence(timeout: 10))
         screenshot("01-Today")
@@ -69,32 +72,46 @@ final class AfterglowUITests: XCTestCase {
         screenshot("05-Collection")
         app.buttons.matching(identifier: "savedCover").firstMatch.tap()
         app.buttons["Delete cover"].tap()
-        app.buttons.matching(identifier: "Delete cover").allElementsBoundByIndex.last!.tap()
+        let confirmation = app.alerts["Delete this cover from your collection?"]
+        XCTAssertTrue(confirmation.waitForExistence(timeout: 5))
+        confirmation.buttons["Cancel"].tap()
+        XCTAssertTrue(app.buttons["shareCover"].exists)
+        app.buttons["Delete cover"].tap()
+        XCTAssertTrue(confirmation.waitForExistence(timeout: 5))
+        confirmation.buttons.matching(identifier: "confirmDeleteCover").firstMatch.tap()
         XCTAssertTrue(app.staticTexts["Your first issue is waiting."].waitForExistence(timeout: 5))
     }
 
     func testSettingsPrivacyAndPhotoPickerCancellation() throws {
         let app = XCUIApplication()
         app.launchArguments = ["--uitesting"]
+        app.launchEnvironment["AFTERGLOW_UI_TEST_COLLECTION"] = UUID().uuidString
         app.launch()
+        XCTAssertTrue(app.buttons["Settings"].waitForExistence(timeout: 10))
         app.buttons["Settings"].tap()
+        XCTAssertTrue(app.buttons["Privacy & your photos"].waitForExistence(timeout: 10))
         app.buttons["Privacy & your photos"].tap()
         XCTAssertTrue(app.staticTexts["Your life stays yours."].waitForExistence(timeout: 5))
         screenshot("Audit-Privacy")
-        app.buttons["Done"].tap()
-        app.buttons["Done"].tap()
+        app.buttons["closePrivacy"].tap()
+        app.buttons["closeSettings"].tap()
         app.buttons["createCover"].tap()
         app.buttons["Choose your photo"].tap()
-        XCTAssertTrue(app.buttons["Cancel"].waitForExistence(timeout: 5))
-        app.buttons["Cancel"].firstMatch.tap()
+        let pickerCancel = app.navigationBars.matching(NSPredicate(format: "identifier != %@", "Your next issue"))
+            .buttons.matching(identifier: "Cancel").firstMatch
+        XCTAssertTrue(pickerCancel.waitForExistence(timeout: 5))
+        pickerCancel.tap()
+        XCTAssertTrue(pickerCancel.waitForNonExistence(timeout: 5))
         XCTAssertTrue(app.buttons["useSample"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["saveCover"].isEnabled)
-        app.buttons["Cancel"].tap()
+        app.navigationBars["Your next issue"].buttons["Cancel"].tap()
+        XCTAssertTrue(app.buttons["createCover"].waitForExistence(timeout: 5))
     }
 
     func testPlusAndPremiumPreview() throws {
         let app = XCUIApplication()
         app.launchArguments = ["--uitesting"]
+        app.launchEnvironment["AFTERGLOW_UI_TEST_COLLECTION"] = UUID().uuidString
         app.launch()
         app.buttons["upgrade"].tap()
         XCTAssertTrue(app.buttons["purchasePlus"].waitForExistence(timeout: 8))
@@ -113,6 +130,7 @@ final class AfterglowUITests: XCTestCase {
         let app = XCUIApplication()
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         app.launchArguments = ["--uitesting"]
+        app.launchEnvironment["AFTERGLOW_UI_TEST_COLLECTION"] = UUID().uuidString
         app.launch()
         app.buttons["upgrade"].tap()
         XCTAssertTrue(app.buttons["purchasePlus"].waitForExistence(timeout: 8))

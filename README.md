@@ -34,7 +34,7 @@ Free download with optional Plus at **US $2.99/month** or **$14.99/year**. Annua
 
 ## App Store release
 
-**Afterglow: Photo Covers**, version **1.0 (1)**, was uploaded and submitted to Apple on September 9, 2026. The submission includes the app, both Plus subscriptions, and the subscription group. Status: **Waiting for Review**. Apple approval is pending.
+**Afterglow: Photo Covers**, version **1.0 (1)**, was uploaded and submitted to Apple on September 9, 2026. The submission includes the app, both Plus subscriptions, and the subscription group. Its last verified status on September 9 was **Waiting for Review**; the September 12 code audit did not recheck or change that submission.
 
 - Bundle ID: `com.akaethan.afterglow`
 - App Store Connect: https://appstoreconnect.apple.com/apps/6810297231/distribution
@@ -43,7 +43,7 @@ Free download with optional Plus at **US $2.99/month** or **$14.99/year**. Annua
 - Support, privacy, and terms are published on the website.
 - Four editorial campaign screenshots are uploaded; production assets and their renderer are documented in `docs/app-store/campaign-v2/README.md`. The signed archive and IPA are in `build`.
 
-The latest simulator suite reports **8 passed, 0 failed, 1 skipped**. The signed app installed and launched on the connected iPhone, but its automated UI runner did not initialize. Full sandbox subscription lifecycle validation remains incomplete. See `docs/VALIDATION.md` for the exact coverage and limitations and `docs/app-store/RELEASE.md` for release records.
+The September 12 audit fixes collection deletion edge cases and expands regression coverage. These source changes have not been uploaded in a new App Store binary. See [the bug audit](docs/BUG-AUDIT-2026-09-12.md) for current results and limitations, `docs/VALIDATION.md` for historical validation, and `docs/app-store/RELEASE.md` for release records. Full sandbox subscription lifecycle validation remains incomplete.
 
 ## Data and implementation
 

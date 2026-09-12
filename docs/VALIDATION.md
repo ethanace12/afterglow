@@ -1,4 +1,8 @@
-# Validation — September 9, 2026
+# Validation
+
+## Bug audit — September 12, 2026
+
+The latest source audit, reproduced bugs, fixes, rerun results, and current StoreKit limitations are recorded in [BUG-AUDIT-2026-09-12.md](BUG-AUDIT-2026-09-12.md). Those source changes have not been uploaded as a new App Store binary. The September 9 results below are historical and do not substitute for the latest checks.
 
 ## App Store campaign update
 

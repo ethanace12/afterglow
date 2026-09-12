@@ -172,7 +172,7 @@ struct SettingsView: View {
             }
             .scrollContentBackground(.hidden).background(Palette.paper)
             .navigationTitle("A little about us").navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() }.accessibilityIdentifier("closeSettings") } }
         }
         .sheet(isPresented: $showPlus) { PlusView() }
         .sheet(isPresented: $showPrivacy) { PrivacyView() }
@@ -198,7 +198,7 @@ struct PrivacyView: View {
                 }.font(.system(size: 15)).lineSpacing(5).padding(27)
             }.background(Palette.paper)
                 .navigationTitle("Privacy").navigationBarTitleDisplayMode(.inline)
-                .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() } } }
+                .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() }.accessibilityIdentifier("closePrivacy") } }
         }
     }
 }

@@ -68,7 +68,13 @@ final class CoverCollection {
     init(directory: URL? = nil, fileManager: FileManager = .default) {
         self.fileManager = fileManager
         let support = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        self.directory = directory ?? support.appending(path: ProcessInfo.processInfo.arguments.contains("--uitesting") ? "AfterglowUITests" : "Afterglow", directoryHint: .isDirectory)
+        let testing = ProcessInfo.processInfo.arguments.contains("--uitesting")
+        var storage = support.appending(path: testing ? "AfterglowUITests" : "Afterglow", directoryHint: .isDirectory)
+        if testing, let value = ProcessInfo.processInfo.environment["AFTERGLOW_UI_TEST_COLLECTION"],
+           let sessionID = UUID(uuidString: value) {
+            storage.append(path: sessionID.uuidString, directoryHint: .isDirectory)
+        }
+        self.directory = directory ?? storage
         do {
             try fileManager.createDirectory(at: self.directory, withIntermediateDirectories: true)
             let index = self.directory.appending(path: "collection.json")
