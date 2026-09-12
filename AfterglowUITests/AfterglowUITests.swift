@@ -4,6 +4,48 @@ import XCTest
 final class AfterglowUITests: XCTestCase {
     override func setUpWithError() throws { continueAfterFailure = false }
 
+    func testATabNavigationStartsAtTop() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitesting"]
+        app.launch()
+        app.buttons["Studio"].tap()
+        app.swipeUp()
+        app.swipeUp()
+        app.buttons["Today"].tap()
+        XCTAssertTrue(app.buttons["Make this cover yours"].isHittable, "Returning to Today should show its cover, not retain Studio's scroll offset")
+        screenshot("Audit-Today-After-Studio")
+    }
+
+    func testBEditorDraftSurvivesPlusAndRejectsBlankTitle() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitesting"]
+        app.launch()
+        app.buttons["createCover"].tap()
+        XCTAssertTrue(app.buttons["useSample"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["saveCover"].isEnabled)
+        app.buttons["useSample"].tap()
+        let title = app.descendants(matching: .any).matching(identifier: "coverTitle").firstMatch
+        title.tap()
+        title.press(forDuration: 1.2)
+        if app.menuItems["Select All"].waitForExistence(timeout: 2) { app.menuItems["Select All"].tap() }
+        else {
+            let current = title.value as? String ?? ""
+            title.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count))
+        }
+        title.typeText(" \n ")
+        XCTAssertFalse(app.buttons["saveCover"].isEnabled)
+        title.typeText("My weekend story")
+        app.buttons["Done"].tap()
+        app.swipeUp()
+        app.buttons.containing(.staticText, identifier: "Postcard").firstMatch.tap()
+        app.buttons["saveCover"].tap()
+        XCTAssertTrue(app.buttons["Close Plus"].waitForExistence(timeout: 5))
+        app.buttons["Close Plus"].tap()
+        app.swipeDown()
+        XCTAssertTrue((title.value as? String ?? "").contains("My weekend story"))
+        app.buttons["Cancel"].tap()
+    }
+
     func testCreateSharePersistAndDeleteCover() throws {
         let app = XCUIApplication()
         app.launchArguments = ["--uitesting"]
@@ -29,6 +71,25 @@ final class AfterglowUITests: XCTestCase {
         app.buttons["Delete cover"].tap()
         app.buttons.matching(identifier: "Delete cover").allElementsBoundByIndex.last!.tap()
         XCTAssertTrue(app.staticTexts["Your first issue is waiting."].waitForExistence(timeout: 5))
+    }
+
+    func testSettingsPrivacyAndPhotoPickerCancellation() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitesting"]
+        app.launch()
+        app.buttons["Settings"].tap()
+        app.buttons["Privacy & your photos"].tap()
+        XCTAssertTrue(app.staticTexts["Your life stays yours."].waitForExistence(timeout: 5))
+        screenshot("Audit-Privacy")
+        app.buttons["Done"].tap()
+        app.buttons["Done"].tap()
+        app.buttons["createCover"].tap()
+        app.buttons["Choose your photo"].tap()
+        XCTAssertTrue(app.buttons["Cancel"].waitForExistence(timeout: 5))
+        app.buttons["Cancel"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["useSample"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["saveCover"].isEnabled)
+        app.buttons["Cancel"].tap()
     }
 
     func testPlusAndPremiumPreview() throws {

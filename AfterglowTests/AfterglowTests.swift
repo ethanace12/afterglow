@@ -62,6 +62,56 @@ final class AfterglowTests: XCTestCase {
         XCTAssertNil(downsamplePhoto(Data("broken photo".utf8)))
     }
 
+    func testDeleteCannotOverwriteAnUnreadableCollection() throws {
+        let directory = temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let original = CoverCollection(directory: directory)
+        let cover = try original.save(title: "Keep me", note: "", mood: .golden, style: .editorial, image: sampleImage())
+        let index = directory.appending(path: "collection.json")
+        let corrupt = Data("unreadable collection".utf8)
+        try corrupt.write(to: index)
+        let reopened = CoverCollection(directory: directory)
+        XCTAssertThrowsError(try reopened.delete(cover))
+        XCTAssertEqual(try Data(contentsOf: index), corrupt)
+        XCTAssertNotNil(reopened.image(for: cover))
+    }
+
+    func testDeletingUnknownCoverDoesNotRemoveAnotherCoversPhoto() throws {
+        let directory = temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let collection = CoverCollection(directory: directory)
+        let cover = try collection.save(title: "Keep me", note: "", mood: .slow, style: .editorial, image: sampleImage())
+        var unknownCover = cover
+        unknownCover.id = UUID()
+        try collection.delete(unknownCover)
+        XCTAssertEqual(CoverCollection(directory: directory).covers, [cover])
+        XCTAssertNotNil(collection.image(for: cover))
+    }
+
+    func testFailedIndexWriteRollsBackNewPhoto() throws {
+        let directory = temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let collection = CoverCollection(directory: directory)
+        try FileManager.default.createDirectory(at: directory.appending(path: "collection.json"), withIntermediateDirectories: false)
+        XCTAssertThrowsError(try collection.save(title: "Not saved", note: "", mood: .slow, style: .editorial, image: sampleImage()))
+        XCTAssertTrue(collection.covers.isEmpty)
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: directory.path), ["collection.json"])
+    }
+
+    func testDeleteUsesTheStoredPhotoForTheMatchingCover() throws {
+        let directory = temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let collection = CoverCollection(directory: directory)
+        let first = try collection.save(title: "First", note: "", mood: .slow, style: .editorial, image: sampleImage())
+        let second = try collection.save(title: "Second", note: "", mood: .golden, style: .editorial, image: sampleImage())
+        var staleCopy = first
+        staleCopy.photoName = second.photoName
+        try collection.delete(staleCopy)
+        XCTAssertEqual(CoverCollection(directory: directory).covers, [second])
+        XCTAssertNotNil(collection.image(for: second))
+        XCTAssertNil(collection.image(for: first))
+    }
+
     func testAllStylesExportAtPromisedPixelDimensions() throws {
         for style in CoverStyle.allCases {
             let cover = LifeCover(title: "Small moments", note: "A memory", mood: .golden, style: style, photoName: "")
@@ -81,7 +131,10 @@ final class AfterglowTests: XCTestCase {
         session.resetToDefaultState()
         session.disableDialogs = true
         session.clearTransactions()
-        defer { session.clearTransactions() }
+        defer {
+            session.resetToDefaultState()
+            session.clearTransactions()
+        }
         let store = MembershipStore()
         await store.start()
         XCTAssertEqual(store.products.count, 2)

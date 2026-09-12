@@ -20,7 +20,7 @@ Open `Afterglow.xcodeproj` in Xcode, choose the **Afterglow** scheme and an iPho
 On this machine, Xcode is installed on the external volume. Use its developer directory without changing the global Xcode selection:
 
 ```sh
-export DEVELOPER_DIR='/Volumes/Macbook SSD/Applications/Xcode.app/Contents/Developer'
+export DEVELOPER_DIR='/Volumes/Macbook SSD 1/Applications/Xcode.app/Contents/Developer'
 xcodebuild -project Afterglow.xcodeproj -scheme Afterglow \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
   -derivedDataPath build build

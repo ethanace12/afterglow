@@ -61,7 +61,7 @@ enum CoverStyle: String, CaseIterable, Codable, Identifiable {
 @MainActor @Observable
 final class CoverCollection {
     private(set) var covers: [LifeCover] = []
-    var errorMessage: String?
+    private(set) var errorMessage: String?
     let directory: URL
     private let fileManager: FileManager
 
@@ -108,11 +108,14 @@ final class CoverCollection {
     }
 
     func delete(_ cover: LifeCover) throws {
+        // Apply the same recovery protection as saving before touching any files.
+        guard errorMessage == nil else { throw CocoaError(.fileReadCorruptFile) }
+        guard let storedCover = covers.first(where: { $0.id == cover.id }) else { return }
         let updated = covers.filter { $0.id != cover.id }
         try persist(updated)
         covers = updated
-        if !cover.isBundled {
-            try? fileManager.removeItem(at: directory.appending(path: cover.photoName))
+        if !storedCover.isBundled {
+            try? fileManager.removeItem(at: directory.appending(path: storedCover.photoName))
         }
     }
 
