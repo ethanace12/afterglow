@@ -1,5 +1,9 @@
 # Validation
 
+## Requested three-pass rerun — September 15, 2026
+
+The latest attempt remains incomplete: the current app compiled and its home screen rendered on iOS 27, but automated tests stalled before the first test case. A separate direct relaunch timed out, and the physical iPhone required unlocking before development services could start. No complete regression pass or new application defect was recorded. Exact evidence and remaining checks are in [THREE-PASS-VERIFICATION-2026-09-15.md](THREE-PASS-VERIFICATION-2026-09-15.md).
+
 ## Monthly Editions — September 15, 2026
 
 New edition grouping, reader, mood summaries, and poster exports are covered in [MONTHLY-EDITIONS.md](MONTHLY-EDITIONS.md). That document records feature-specific unit/UI results and visual captures. This feature is not part of the previously uploaded 1.0.1 (2) binary.
