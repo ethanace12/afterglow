@@ -9,6 +9,7 @@ A native SwiftUI iPhone app that turns everyday photographs into collectible edi
 - Today: a photographic cover, a daily creative invitation, and one obvious place to start.
 - Editor: Apple's photo picker, a live headline and caption, five moods, and three art-directed cover styles.
 - Collection: covers persist privately on the device, including their photographs. Reopen, share, or delete any cover.
+- Monthly Editions: saved covers automatically become personal monthly issues, with a chronological reader, a mood summary, and a shareable editorial poster featuring up to six recent covers.
 - Export: native image sharing at 1080 pixels wide on Free and 2160 pixels wide on Plus.
 - Plus: StoreKit 2 subscriptions, verified entitlements, purchase updates, restoration, expiration checks, and subscription management.
 - Motion: spring-driven cover reveal, interactive card tilt, matched tab selection, native sheets, immediate press feedback, and reduced-motion alternatives.
@@ -20,7 +21,7 @@ Open `Afterglow.xcodeproj` in Xcode, choose the **Afterglow** scheme and an iPho
 On this machine, Xcode is installed on the external volume. Use its developer directory without changing the global Xcode selection:
 
 ```sh
-export DEVELOPER_DIR='/Volumes/Macbook SSD 1/Applications/Xcode.app/Contents/Developer'
+export DEVELOPER_DIR='/Volumes/Macbook SSD/Applications/Xcode.app/Contents/Developer'
 xcodebuild -project Afterglow.xcodeproj -scheme Afterglow \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
   -derivedDataPath build build
@@ -48,6 +49,8 @@ The September 12 audit fixes collection deletion edge cases and expands regressi
 ## Data and implementation
 
 Photos are downsampled on import and saved in the app's private Application Support directory. The collection index uses atomic writes. Failed writes roll back the new image, and an unreadable collection is never silently replaced. There is no server, analytics SDK, advertising, tracking, or account requirement. Apple handles purchases. Removing the app removes its local collection; it does not cancel an Apple subscription.
+
+Monthly Editions is new development added September 15 and is **not included in the previously uploaded 1.0.1 (2) binary**. Open Collection → Monthly Editions to try it. Editions and 1080 × 1440 poster exports are free; Plus includes 2160 × 2880 poster exports at the existing subscription prices. An empty collection shows a clearly labeled sample, without adding sample covers to the user's archive. Editions use the dates and moods already saved in the collection; no new permissions or data migration are required. See [the feature notes](docs/MONTHLY-EDITIONS.md).
 
 The UI is split into the root navigation, cover editor/detail, shared artwork/design components, and membership screens. The app icon and all cover typography are rendered locally. See `docs/ASSET-CREDITS.md` for sample photo sources.
 

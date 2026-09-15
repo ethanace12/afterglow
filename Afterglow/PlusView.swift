@@ -32,7 +32,7 @@ struct PlusView: View {
                         }
                         VStack(alignment: .leading, spacing: 15) {
                             benefit("rectangle.stack", "Every signature style", "Editorial, Postcard, and Film. All yours.")
-                            benefit("arrow.up.left.and.arrow.down.right", "Beautiful at twice the resolution", "Export 2160 px covers, ready for a closer look.")
+                            benefit("arrow.up.left.and.arrow.down.right", "Beautiful at twice the resolution", "Export 2160 px covers and monthly edition posters.")
                             benefit("heart", "Keep your moments, always", "Your saved covers stay yours if you cancel.")
                         }.padding(.vertical, 3)
 
@@ -167,7 +167,7 @@ struct SettingsView: View {
                 Section("The small print") {
                     Button("Privacy & your photos") { showPrivacy = true }
                     Link("Terms of use", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
-                    Text("Version 1.0 · Made with a little attention").font(.footnote).foregroundStyle(Palette.muted)
+                    Text("Version \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0") · Made with a little attention").font(.footnote).foregroundStyle(Palette.muted)
                 }
             }
             .scrollContentBackground(.hidden).background(Palette.paper)

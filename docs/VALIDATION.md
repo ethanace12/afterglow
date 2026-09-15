@@ -1,5 +1,9 @@
 # Validation
 
+## Monthly Editions — September 15, 2026
+
+New edition grouping, reader, mood summaries, and poster exports are covered in [MONTHLY-EDITIONS.md](MONTHLY-EDITIONS.md). That document records feature-specific unit/UI results and visual captures. This feature is not part of the previously uploaded 1.0.1 (2) binary.
+
 ## Bug audit — September 12, 2026
 
 The latest source audit, reproduced bugs, fixes, rerun results, and current StoreKit limitations are recorded in [BUG-AUDIT-2026-09-12.md](BUG-AUDIT-2026-09-12.md). After the audit, version 1.0.1 (2) passed signed archive validation and uploaded successfully to App Store Connect on September 12 at 5:03 PM EDT. Apple began processing it; review submission has not been completed. The September 9 results below are historical and do not substitute for the latest checks.

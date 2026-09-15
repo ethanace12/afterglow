@@ -23,6 +23,7 @@ struct RootView: View {
     @State private var pendingCover: LifeCover?
     @State private var showingPlus = false
     @State private var showingSettings = false
+    @State private var showingEditions = false
     @Namespace private var tabAnimation
 
     var body: some View {
@@ -61,6 +62,7 @@ struct RootView: View {
         }
         .sheet(isPresented: $showingPlus) { PlusView().environment(membership) }
         .sheet(isPresented: $showingSettings) { SettingsView().environment(membership) }
+        .sheet(isPresented: $showingEditions) { EditionsView().environment(membership) }
         .task { await membership.start() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { Task { await membership.refreshEntitlements() } }
@@ -161,6 +163,25 @@ struct RootView: View {
                 }
                 Spacer()
                 Text(String(format: "%02d", collection.covers.count)).font(.system(size: 42, weight: .light, design: .serif)).foregroundStyle(Palette.muted)
+            }
+            if collection.errorMessage == nil {
+                Button { showingEditions = true } label: {
+                    HStack(alignment: .center, spacing: 16) {
+                        Image(systemName: "book.closed").font(.system(size: 28, weight: .light))
+                            .frame(width: 46, height: 62)
+                            .background(Palette.paper.opacity(0.12), in: RoundedRectangle(cornerRadius: 3))
+                        VStack(alignment: .leading, spacing: 7) {
+                            Text("MONTHLY EDITIONS").font(.caption2.monospaced()).tracking(1.5)
+                            Text("Your month, in print.").font(.system(.title3, design: .serif))
+                            Text(collection.covers.isEmpty ? "Discover your next ritual" : "Read it. Keep it. Share it.")
+                                .font(.caption).opacity(0.8)
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "arrow.up.right")
+                    }.padding(20).frame(maxWidth: .infinity, alignment: .leading)
+                        .foregroundStyle(Palette.paper)
+                        .background(Palette.ink, in: RoundedRectangle(cornerRadius: 6))
+                }.buttonStyle(PressStyle()).accessibilityIdentifier("openEditions")
             }
             if let error = collection.errorMessage {
                 Label(error, systemImage: "exclamationmark.circle").font(.callout).foregroundStyle(Palette.accent)

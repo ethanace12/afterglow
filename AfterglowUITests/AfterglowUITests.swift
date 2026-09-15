@@ -4,6 +4,68 @@ import XCTest
 final class AfterglowUITests: XCTestCase {
     override func setUpWithError() throws { continueAfterFailure = false }
 
+    func testMonthlyEditionPreviewReadAndShare() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitesting"]
+        app.launchEnvironment["AFTERGLOW_UI_TEST_COLLECTION"] = UUID().uuidString
+        app.launch()
+        app.buttons["Collection"].tap()
+        app.buttons["openEditions"].tap()
+        XCTAssertTrue(app.buttons["closeEditions"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["shareEdition"].exists)
+        screenshot("Editions-Sample")
+        app.buttons["closeEditions"].tap()
+
+        for index in 0..<2 {
+            let create = app.buttons[index == 0 ? "Make your first cover" : "Another day, another cover"]
+            app.swipeUp()
+            create.tap()
+            app.buttons["useSample"].tap()
+            app.buttons["saveCover"].tap()
+            XCTAssertTrue(app.buttons["shareCover"].waitForExistence(timeout: 8))
+            app.navigationBars["The finished issue"].buttons["Done"].tap()
+        }
+        app.swipeDown()
+        app.buttons["openEditions"].tap()
+        XCTAssertTrue(app.buttons["readEdition"].waitForExistence(timeout: 5))
+        screenshot("Editions-My-Month")
+        app.swipeUp()
+        app.buttons["readEdition"].tap()
+        XCTAssertTrue(app.buttons["Next moment"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Previous moment"].isEnabled)
+        app.buttons["Next moment"].tap()
+        XCTAssertFalse(app.buttons["Next moment"].isEnabled)
+        XCTAssertTrue(app.buttons["Previous moment"].isEnabled)
+        screenshot("Editions-Reader")
+        app.buttons["Previous moment"].tap()
+        XCTAssertFalse(app.buttons["Previous moment"].isEnabled)
+        app.buttons["closeEditionReader"].tap()
+        app.buttons["shareEdition"].tap()
+        XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 8) || app.buttons["Copy"].waitForExistence(timeout: 3))
+        screenshot("Editions-Share")
+        app.terminate()
+        app.launch()
+        app.buttons["Collection"].tap()
+        app.buttons["openEditions"].tap()
+        XCTAssertTrue(app.staticTexts["2 moments kept"].exists)
+    }
+
+    func testEditionPreviewWithAccessibilityText() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitesting", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        app.launchEnvironment["AFTERGLOW_UI_TEST_COLLECTION"] = UUID().uuidString
+        app.launch()
+        app.buttons["Collection"].tap()
+        app.buttons["openEditions"].tap()
+        XCTAssertTrue(app.buttons["closeEditions"].waitForExistence(timeout: 5))
+        app.swipeUp()
+        app.swipeUp()
+        XCTAssertTrue(app.buttons["Start with your first cover"].isHittable)
+        screenshot("Editions-Large-Text")
+        app.buttons["Start with your first cover"].tap()
+        XCTAssertTrue(app.buttons["openEditions"].waitForExistence(timeout: 5))
+    }
+
     func testATabNavigationStartsAtTop() throws {
         let app = XCUIApplication()
         app.launchArguments = ["--uitesting"]

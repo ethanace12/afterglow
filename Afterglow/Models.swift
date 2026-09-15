@@ -91,6 +91,12 @@ final class CoverCollection {
         return UIImage(contentsOfFile: directory.appending(path: cover.photoName).path)
     }
 
+    func thumbnail(for cover: LifeCover, maxPixelSize: Int) -> UIImage? {
+        if cover.isBundled { return UIImage(named: cover.photoName) }
+        guard let data = try? Data(contentsOf: directory.appending(path: cover.photoName)) else { return nil }
+        return downsamplePhoto(data, maxPixelSize: maxPixelSize)
+    }
+
     @discardableResult
     func save(title: String, note: String, mood: Mood, style: CoverStyle, image: UIImage) throws -> LifeCover {
         // Never replace an unreadable index with a new, empty collection.
