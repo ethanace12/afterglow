@@ -2,7 +2,7 @@
 
 ## Requested three-pass rerun — September 15, 2026
 
-The latest attempt remains incomplete: the current app compiled and its home screen rendered on iOS 27, but automated tests stalled before the first test case. A separate direct relaunch timed out, and the physical iPhone required unlocking before development services could start. No complete regression pass or new application defect was recorded. Exact evidence and remaining checks are in [THREE-PASS-VERIFICATION-2026-09-15.md](THREE-PASS-VERIFICATION-2026-09-15.md).
+Completed on iPhone 17e / iOS 27.0: **14 core tests passed and all seven functional UI scenarios passed in three consecutive repetitions (21 successful executions), with zero failures or skips in those selected suites.** The headline test gesture was corrected and rerun. Runtime warnings, excluded subscription checks, screenshots, and the earlier environment failures are documented in [THREE-PASS-VERIFICATION-2026-09-15.md](THREE-PASS-VERIFICATION-2026-09-15.md).
 
 ## Monthly Editions — September 15, 2026
 

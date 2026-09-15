@@ -88,8 +88,12 @@ final class AfterglowUITests: XCTestCase {
         XCTAssertTrue(app.buttons["useSample"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["saveCover"].isEnabled)
         app.buttons["useSample"].tap()
+        // Keep the headline above the pinned save bar before the keyboard moves the layout.
+        app.swipeUp()
         let title = app.descendants(matching: .any).matching(identifier: "coverTitle").firstMatch
+        XCTAssertTrue(title.isHittable)
         title.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
         title.press(forDuration: 1.2)
         if app.menuItems["Select All"].waitForExistence(timeout: 2) { app.menuItems["Select All"].tap() }
         else {

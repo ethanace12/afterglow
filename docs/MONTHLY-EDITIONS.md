@@ -18,13 +18,15 @@ Edition images are downsampled for previews and export. The reader resolves imag
 
 ## Validation
 
+**Final runtime verification is now complete:** the final source passed all 14 core tests, including bounded thumbnails, and seven UI scenarios repeated three times (21 successful executions) on iOS 27.0. The headline-test gesture correction, runtime warnings, and subscription exclusions are recorded in [THREE-PASS-VERIFICATION-2026-09-15.md](THREE-PASS-VERIFICATION-2026-09-15.md). The initial results and startup blockers below are historical.
+
 The first pass ran 13 core/edition unit tests with zero failures and 3 UI scenarios with zero failures on iPhone 17e / iOS 26.5. The UI scenarios cover the existing create/share/relaunch/delete workflow, the edition preview with maximum accessibility text, and sample preview → create two covers → read forwards/backwards → share poster → relaunch and reopen the edition.
 
 The expanded regression tests cover year separation, local month boundaries across daylight-saving time, chronological ordering, six-cover poster selection, full-month mood counts, removal from derived editions, every 1–6-cover layout at both export resolutions, and bounded thumbnails with missing-photo handling.
 
 Evidence: `build/Editions-Unit.xcresult`, `build/Editions-UI.xcresult`, and `docs/screenshots/editions-2026-09-15/`. The StoreKit lifecycle test was excluded from these runs because purchase logic is unchanged and the prior environment limitation is documented in `docs/BUG-AUDIT-2026-09-12.md`.
 
-The final source, including downsampled thumbnails and dimmed disabled paging buttons, passed the generic-iPhone unsigned Release build and static analysis (`build/editions-release-final.log`). Runtime rechecks after those refinements stalled before tests started. Attempts included the original dedicated iPhone 17e, restarting it, splitting out the core tests, and a fresh dedicated simulator that stalled during initial system data migration. A direct install/relaunch attempt also stalled. Those attempts were interrupted and are not counted as passing or as app-test failures. The newly added thumbnail test compiled but did not execute. The screenshots and 13-unit/3-UI passing totals above are from before the final memory and button-opacity refinements. A final runtime verification remains outstanding when CoreSimulator is responsive.
+The final source, including downsampled thumbnails and dimmed disabled paging buttons, passed the generic-iPhone unsigned Release build and static analysis (`build/editions-release-final.log`). Runtime rechecks after those refinements stalled before tests started. Attempts included the original dedicated iPhone 17e, restarting it, splitting out the core tests, and a fresh dedicated simulator that stalled during initial system data migration. A direct install/relaunch attempt also stalled. Those attempts were interrupted and are not counted as passing or as app-test failures. The newly added thumbnail test compiled but did not execute. The screenshots and 13-unit/3-UI passing totals above are from before the final memory and button-opacity refinements. That outstanding runtime verification was subsequently completed in the three-pass run linked above.
 
 ## Release status
 
