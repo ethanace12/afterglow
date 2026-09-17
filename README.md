@@ -35,7 +35,7 @@ Free download with optional Plus at **US $2.99/month** or **$14.99/year**. Annua
 
 ## App Store release
 
-**Afterglow: Photo Covers**, version **1.0 (1)**, was uploaded and submitted to Apple on September 9, 2026. The submission includes the app, both Plus subscriptions, and the subscription group. Its last verified status on September 9 was **Waiting for Review**; the September 12 code audit did not recheck or change that submission.
+**Afterglow: Photo Covers 1.0 is live.** The latest update, **1.1.0 (3)**, includes Monthly Editions and the collection fixes. It was uploaded with the App Store Connect API key, processed successfully, and submitted on September 17, 2026 at 10:22 AM EDT. Apple's verified status is **Waiting for Review**, with automatic release after approval.
 
 - Bundle ID: `com.akaethan.afterglow`
 - App Store Connect: https://appstoreconnect.apple.com/apps/6810297231/distribution
@@ -44,13 +44,13 @@ Free download with optional Plus at **US $2.99/month** or **$14.99/year**. Annua
 - Support, privacy, and terms are published on the website.
 - Four editorial campaign screenshots are uploaded; production assets and their renderer are documented in `docs/app-store/campaign-v2/README.md`. The signed archive and IPA are in `build`.
 
-The September 12 audit fixes collection deletion edge cases and expands regression coverage. **Version 1.0.1 (2) was successfully uploaded on September 12 at 5:03 PM EDT**, and Apple began processing it. The update has not yet been attached to a release or submitted for review. See [the bug audit](docs/BUG-AUDIT-2026-09-12.md) for current results and limitations, `docs/VALIDATION.md` for historical validation, and `docs/app-store/RELEASE.md` for release records. Full sandbox subscription lifecycle validation remains incomplete.
+The earlier 1.0.1 (2) upload was processed but not released. Version 1.1.0 supersedes it. See [release records](docs/app-store/RELEASE.md) and [validation](docs/VALIDATION.md) for the exact evidence and remaining test limitations. Full sandbox subscription lifecycle validation remains incomplete.
 
 ## Data and implementation
 
 Photos are downsampled on import and saved in the app's private Application Support directory. The collection index uses atomic writes. Failed writes roll back the new image, and an unreadable collection is never silently replaced. There is no server, analytics SDK, advertising, tracking, or account requirement. Apple handles purchases. Removing the app removes its local collection; it does not cancel an Apple subscription.
 
-Monthly Editions is new development added September 15 and is **not included in the previously uploaded 1.0.1 (2) binary**. Open Collection → Monthly Editions to try it. Editions and 1080 × 1440 poster exports are free; Plus includes 2160 × 2880 poster exports at the existing subscription prices. An empty collection shows a clearly labeled sample, without adding sample covers to the user's archive. Editions use the dates and moods already saved in the collection; no new permissions or data migration are required. See [the feature notes](docs/MONTHLY-EDITIONS.md).
+Monthly Editions was added September 15 and is **included in version 1.1.0 (3), now awaiting App Review**. Open Collection → Monthly Editions to try it. Editions and 1080 × 1440 poster exports are free; Plus includes 2160 × 2880 poster exports at the existing subscription prices. An empty collection shows a clearly labeled sample, without adding sample covers to the user's archive. Editions use the dates and moods already saved in the collection; no new permissions or data migration are required. See [the feature notes](docs/MONTHLY-EDITIONS.md).
 
 The UI is split into the root navigation, cover editor/detail, shared artwork/design components, and membership screens. The app icon and all cover typography are rendered locally. See `docs/ASSET-CREDITS.md` for sample photo sources.
 

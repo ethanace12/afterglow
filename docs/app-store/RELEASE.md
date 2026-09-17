@@ -1,5 +1,25 @@
 # Afterglow release
 
+## Monthly Editions update — September 17, 2026
+
+**Version 1.1.0 (3) was uploaded using the shared App Store Connect API key, processed successfully, and submitted for App Review.** Apple independently reports build `VALID`, audience `APP_STORE_ELIGIBLE`, and version/submission `WAITING_FOR_REVIEW`. Submission time: **10:22:59 AM EDT**. Release mode remains **AFTER_APPROVAL**.
+
+- App Store version: `39f7fda0-bdbe-4f56-a62a-d9e7fd957daa`.
+- Build/delivery ID: `085f3983-5074-4808-973f-2542a621ea49`.
+- Review submission: `4e69dd99-0c75-48e3-bb08-74d37093e264`.
+- Review: https://appstoreconnect.apple.com/apps/6810297231/distribution/reviewsubmissions/details/4e69dd99-0c75-48e3-bb08-74d37093e264
+- Signed archive: `build/Afterglow-1.1.0-3.xcarchive`; exported IPA: `build/AppStore-1.1.0-3/Afterglow.ipa`.
+- Archive, export, and upload evidence: `build/release-1.1.0-archive.log`, `build/release-1.1.0-export.log`, `build/release-1.1.0-api-upload.log`.
+- Portable release evidence: `releases/1.1.0-3.json`; release notes: `WHATS-NEW-1.1.0.txt`.
+
+Includes Monthly Editions and the prior collection/delete fixes. The project and generator now use 1.1.0 / build 3. No app logic changed in this release task: the September 15 verification remains 14 core tests plus 21 successful functional UI executions. Known keyboard layout warnings and subscription lifecycle coverage limits remain documented in `../THREE-PASS-VERIFICATION-2026-09-15.md`.
+
+Archive identity/version and strict code-signature validation passed; no local StoreKit catalog is bundled. Apple reported zero upload validation errors or warnings. The new App Store version has the tested build selected, updated description/release notes and reviewer instructions, inherited reviewer contact information, and all four existing campaign screenshots in COMPLETE state. Website, support, privacy, and terms returned HTTP 200. Monthly and yearly subscriptions were both APPROVED and were not changed or resubmitted.
+
+API access uses `ASC_KEY_ID`, `ASC_PRIVATE_KEY`, and `ASC_KEY_TYPE` from `/Users/ethan/.config/app-store-connect/.env`. No credentials are committed. The temporary private signing-key file used by altool was removed after upload. With this Xcode 27 altool version, the individual key required `--api-key-subject user` and an explicitly empty `--api-issuer` argument; omitting the issuer argument failed local CLI validation before uploading.
+
+The API also confirmed that the original 1.0 release is READY_FOR_SALE. The earlier 1.0.1 (2) build is VALID but was not released; this 1.1.0 update supersedes that pending update. Version 1.1.0 is **not live yet**; it is awaiting Apple's review.
+
 ## Bug-fix update — September 12, 2026
 
 Version **1.0.1 (2)** was signed, archived, and successfully uploaded to App Store Connect at **5:03:36 PM EDT** on September 12, 2026. Xcode reported `Upload succeeded` and `Uploaded package is processing`.
@@ -55,7 +75,7 @@ Approval and public App Store availability remain pending.
 
 Synchronization update, September 9, 2026: App Store support, marketing, description privacy link, and App Privacy URL were saved with the Vercel address. The original Sites host was updated to version 3 to preserve current content for the links embedded in build 1.0 (1). All 11 public website files match across both hosts and local source after excluding hosting-injected scripts from HTML comparison. That website synchronization did not restart review; the later screenshot campaign replacement required removal and resubmission.
 
-## Current submission — campaign replacement
+## September 9 submission — campaign replacement (historical)
 
 Submission: beec5e9c-f823-4d9e-883c-584eff3eb4ef
 Submitted: September 9, 2026, 4:38 PM EDT

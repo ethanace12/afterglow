@@ -30,4 +30,4 @@ The final source, including downsampled thumbnails and dimmed disabled paging bu
 
 ## Release status
 
-Implemented in source; not uploaded to App Store Connect in this feature task. The earlier 1.0.1 (2) upload contains the September 12 bug fixes, not Monthly Editions. Website and public App Store screenshot assets have not been changed to advertise an unreleased feature.
+Included in **1.1.0 (3)**, uploaded and submitted through the App Store Connect API on September 17, 2026. Apple reports **Waiting for Review**, with release after approval. It is not live yet. See [the release record](app-store/RELEASE.md). The earlier 1.0.1 (2) binary lacks Monthly Editions. The current listing retains the four existing campaign screenshots and now describes Monthly Editions.

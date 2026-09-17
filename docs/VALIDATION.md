@@ -1,5 +1,9 @@
 # Validation
 
+## App Store update — September 17, 2026
+
+Version 1.1.0 (3) passed signed Release archive/export and code-signature verification, uploaded using the shared API key, and completed Apple processing as VALID / APP_STORE_ELIGIBLE. It is submitted and WAITING_FOR_REVIEW. Only version/build metadata and release documentation changed after the passing runtime checks below. Full release evidence is in [app-store/RELEASE.md](app-store/RELEASE.md).
+
 ## Requested three-pass rerun — September 15, 2026
 
 Completed on iPhone 17e / iOS 27.0: **14 core tests passed and all seven functional UI scenarios passed in three consecutive repetitions (21 successful executions), with zero failures or skips in those selected suites.** The headline test gesture was corrected and rerun. Runtime warnings, excluded subscription checks, screenshots, and the earlier environment failures are documented in [THREE-PASS-VERIFICATION-2026-09-15.md](THREE-PASS-VERIFICATION-2026-09-15.md).
