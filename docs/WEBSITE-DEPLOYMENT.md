@@ -14,9 +14,28 @@ The project is connected to GitHub. Push website changes to main for a productio
 
 The homepage, support, privacy, terms, stylesheet, and sample image returned HTTP 200 publicly after the first production deployment on September 9, 2026. Unknown pages returned HTTP 404.
 
-The original Sites URL remains online because the submitted iOS build references it: https://afterglow-covers.akaethan.chatgpt.site. It is a separate deployment, so publishing on Vercel does not update that copy. Keep the original support and privacy routes available while Apple reviews version 1.0. A future app release may update its embedded links to the Vercel URL.
+The original Sites URL remains online because the submitted iOS build references it: https://afterglow-covers.akaethan.chatgpt.site. It is a separate deployment, so publishing on Vercel does not update that copy. Keep the original support and privacy routes available: both the live 1.0 app and submitted 1.1.0 build reference this host. A future app release may update its embedded links to the Vercel URL.
 
-## Synchronization — September 9, 2026
+## Synchronization — September 17, 2026
+
+The complete app source, screenshots, release records and website are backed up in the private GitHub repository. Website content commit: `afc67e322ebb35c17b0ae68541ad21b222425724`. Vercel reported a successful production deployment for that commit: https://vercel.com/ethan-5989/afterglow/4GAiCTJLaUFJeTuGtK3TTVrEDr2W.
+
+The homepage now links to the live App Store listing, retains US Plus pricing of $2.99/month and $14.99/year, and previews Monthly Editions with an actual simulator screenshot. Both homepage and support page explicitly state that version 1.1.0 is awaiting Apple review. App Store Connect was checked on September 17: 1.0 is READY_FOR_SALE; 1.1.0 (build 3) is WAITING_FOR_REVIEW.
+
+Sites version 4 was deployed successfully using website source commit `70c74a14af638d15f790357c1d792de2c359ac90`. Deployment ID: `appgdep_6aabfa7e862881919aa7c9b43bd38024`. The existing public audience was preserved.
+
+Validation:
+
+- All 12 files in `website/dist` matched both production hosts byte for byte, excluding the identified Cloudflare-injected script on Sites HTML responses.
+- Home, support, privacy and terms returned HTTP 200 on both hosts; an unknown route returned HTTP 404.
+- Desktop (1280 px) and mobile (390 px) layouts were visually checked. A mobile heading spacing issue was corrected; no horizontal overflow was observed.
+- App Store destination resolves to Afterglow’s listing. Monthly Editions help link opens the correct support section; live images and styles load.
+- No warning or error console messages were observed during the live homepage checks.
+- Native app source was unchanged by this website sync. Apple’s approval remains pending; Monthly Editions is not advertised as already released.
+
+Vercel deploys from GitHub main automatically. The Sites mirror has a separate source repository and publishing step, so future website edits must still be deployed to both hosts while the app uses Sites links. Credentials and generated build files remain excluded from Git.
+
+## Historical synchronization — September 9, 2026
 
 Both website addresses were verified against every file in website/dist: all 11 public files match the local source (HTML comparison excludes hosting-injected scripts). Support, privacy, terms, pricing, images, robots.txt, and sitemap.xml are synchronized.
 
