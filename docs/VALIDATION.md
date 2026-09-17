@@ -2,7 +2,7 @@
 
 ## App Store update — September 17, 2026
 
-Version 1.1.0 (3) passed signed Release archive/export and code-signature verification, uploaded using the shared API key, and completed Apple processing as VALID / APP_STORE_ELIGIBLE. It is submitted and WAITING_FOR_REVIEW. Only version/build metadata and release documentation changed after the passing runtime checks below. Full release evidence is in [app-store/RELEASE.md](app-store/RELEASE.md).
+Version 1.1.0 (3) passed signed Release archive/export and code-signature verification, uploaded using the shared API key, and completed Apple processing as VALID / APP_STORE_ELIGIBLE. App Store Connect confirmed READY_FOR_SALE on September 17 at 5:35 PM EDT. Only version/build metadata and release documentation changed after the passing runtime checks below. Full release evidence is in [app-store/RELEASE.md](app-store/RELEASE.md).
 
 ## Requested three-pass rerun — September 15, 2026
 

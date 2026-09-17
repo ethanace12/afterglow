@@ -30,4 +30,4 @@ The final source, including downsampled thumbnails and dimmed disabled paging bu
 
 ## Release status
 
-Included in **1.1.0 (3)**, uploaded and submitted through the App Store Connect API on September 17, 2026. Apple reports **Waiting for Review**, with release after approval. It is not live yet. See [the release record](app-store/RELEASE.md). The earlier 1.0.1 (2) binary lacks Monthly Editions. The current listing retains the four existing campaign screenshots and now describes Monthly Editions.
+Included in **1.1.0 (3)**, uploaded and submitted through the App Store Connect API on September 17, 2026. App Store Connect confirmed **READY_FOR_SALE** on September 17, 2026 at 5:35 PM EDT; the update is now live. See [the release record](app-store/RELEASE.md). The earlier 1.0.1 (2) binary lacks Monthly Editions. The current listing retains the four existing campaign screenshots and now describes Monthly Editions.

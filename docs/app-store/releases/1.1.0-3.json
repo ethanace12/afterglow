@@ -10,9 +10,10 @@
   "buildAudienceType": "APP_STORE_ELIGIBLE",
   "submissionId": "4e69dd99-0c75-48e3-bb08-74d37093e264",
   "submittedDate": "2026-09-17T14:22:59.457Z",
-  "appStoreState": "WAITING_FOR_REVIEW",
+  "appStoreState": "READY_FOR_SALE",
   "releaseType": "AFTER_APPROVAL",
   "ipaSHA256": "2189f60f5c5aca6a2ddde44a0c60af4811a7bfd64e695d4bc892d2de404bf3fa",
   "uploadErrors": [],
-  "uploadWarnings": []
+  "uploadWarnings": [],
+  "statusVerifiedAt": "2026-09-17T21:35:54Z"
 }

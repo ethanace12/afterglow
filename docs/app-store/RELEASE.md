@@ -1,5 +1,9 @@
 # Afterglow release
 
+## Availability confirmed — September 17, 2026, 5:35 PM EDT
+
+App Store Connect reports version **1.1.0 (3) READY_FOR_SALE**. Monthly Editions is now available on the App Store. The submission and earlier release records below preserve their status at the time they were written.
+
 ## Monthly Editions update — September 17, 2026
 
 **Version 1.1.0 (3) was uploaded using the shared App Store Connect API key, processed successfully, and submitted for App Review.** Apple independently reports build `VALID`, audience `APP_STORE_ELIGIBLE`, and version/submission `WAITING_FOR_REVIEW`. Submission time: **10:22:59 AM EDT**. Release mode remains **AFTER_APPROVAL**.

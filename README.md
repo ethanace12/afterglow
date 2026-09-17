@@ -35,7 +35,7 @@ Free download with optional Plus at **US $2.99/month** or **$14.99/year**. Annua
 
 ## App Store release
 
-**Afterglow: Photo Covers 1.0 is live.** The latest update, **1.1.0 (3)**, includes Monthly Editions and the collection fixes. It was uploaded with the App Store Connect API key, processed successfully, and submitted on September 17, 2026 at 10:22 AM EDT. Apple's verified status is **Waiting for Review**, with automatic release after approval.
+**Afterglow: Photo Covers 1.1.0 (3) is live.** The update includes Monthly Editions and the collection fixes. App Store Connect confirmed **READY_FOR_SALE** on September 17, 2026 at 5:35 PM EDT. It was uploaded and submitted earlier that day using the shared App Store Connect API key.
 
 - Bundle ID: `com.akaethan.afterglow`
 - App Store Connect: https://appstoreconnect.apple.com/apps/6810297231/distribution
@@ -50,7 +50,7 @@ The earlier 1.0.1 (2) upload was processed but not released. Version 1.1.0 super
 
 Photos are downsampled on import and saved in the app's private Application Support directory. The collection index uses atomic writes. Failed writes roll back the new image, and an unreadable collection is never silently replaced. There is no server, analytics SDK, advertising, tracking, or account requirement. Apple handles purchases. Removing the app removes its local collection; it does not cancel an Apple subscription.
 
-Monthly Editions was added September 15 and is **included in version 1.1.0 (3), now awaiting App Review**. Open Collection → Monthly Editions to try it. Editions and 1080 × 1440 poster exports are free; Plus includes 2160 × 2880 poster exports at the existing subscription prices. An empty collection shows a clearly labeled sample, without adding sample covers to the user's archive. Editions use the dates and moods already saved in the collection; no new permissions or data migration are required. See [the feature notes](docs/MONTHLY-EDITIONS.md).
+Monthly Editions was added September 15 and is **included in version 1.1.0 (3), now available on the App Store**. Open Collection → Monthly Editions to try it. Editions and 1080 × 1440 poster exports are free; Plus includes 2160 × 2880 poster exports at the existing subscription prices. An empty collection shows a clearly labeled sample, without adding sample covers to the user's archive. Editions use the dates and moods already saved in the collection; no new permissions or data migration are required. See [the feature notes](docs/MONTHLY-EDITIONS.md).
 
 The UI is split into the root navigation, cover editor/detail, shared artwork/design components, and membership screens. The app icon and all cover typography are rendered locally. See `docs/ASSET-CREDITS.md` for sample photo sources.
 
