@@ -14,9 +14,19 @@ The project is connected to GitHub. Push website changes to main for a productio
 
 The homepage, support, privacy, terms, stylesheet, and sample image returned HTTP 200 publicly after the first production deployment on September 9, 2026. Unknown pages returned HTTP 404.
 
-The original Sites URL remains online because the submitted iOS build references it: https://afterglow-covers.akaethan.chatgpt.site. It is a separate deployment, so publishing on Vercel does not update that copy. Keep the original support and privacy routes available: both the live 1.0 app and submitted 1.1.0 build reference this host. A future app release may update its embedded links to the Vercel URL.
+The original Sites URL remains online because the submitted iOS build references it: https://afterglow-covers.akaethan.chatgpt.site. It is a separate deployment, so publishing on Vercel does not update that copy. Keep the original support and privacy routes available: the live 1.1.0 app and earlier 1.0 app reference this host. A future app release may update its embedded links to the Vercel URL.
 
-## Synchronization — September 17, 2026
+## Current website — September 17, 2026, 5:35 PM EDT
+
+App Store Connect now reports **1.1.0 READY_FOR_SALE**. The homepage and support page announce Monthly Editions as available and direct customers to download or update on the App Store. The page description also includes Monthly Editions. Pricing remains $2.99/month or $14.99/year in the US. The sample edition screenshot remains accurately labeled as a sample.
+
+Website content is backed up in GitHub commit `053483b`. Vercel production deployment succeeded: https://vercel.com/ethan-5989/afterglow/5dCBmhvDTqZJiMJ3E9Cy3xNbnmD7.
+
+The same website source was saved as Sites version 5 from commit `8e43ef2c053d9cd311ff4e6ed8ea77ccc1857412`, preserving the public audience. Deployment ID: `appgdep_6aac5db1b6f48191bf014ea9d1ef196d`.
+
+Local page, image and fragment links were validated. All 12 files on both Vercel and Sites match the checked-in source, excluding the identified Cloudflare script added to Sites HTML. Home, support, privacy and terms returned HTTP 200 on both hosts. Sites version 5 deployment succeeded. Earlier waiting-for-review records below are historical.
+
+## Historical synchronization — September 17, 2026, morning
 
 The complete app source, screenshots, release records and website are backed up in the private GitHub repository. Website content commit: `afc67e322ebb35c17b0ae68541ad21b222425724`. Vercel reported a successful production deployment for that commit: https://vercel.com/ethan-5989/afterglow/4GAiCTJLaUFJeTuGtK3TTVrEDr2W.
 
